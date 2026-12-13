@@ -33,7 +33,7 @@ const AdminLoginPage = () => {
   // If already logged in as admin, redirect via useEffect to avoid render-time state updates
   useEffect(() => {
     if (isAdmin && !isLoading) {
-      router.push("/gestion-de-commande-3xCCM21/dashboard", { replace: true });
+      navigate.replace("/gestion-de-commande-3xCCM21/dashboard");
     }
   }, [isAdmin, isLoading, navigate]);
 
@@ -43,7 +43,7 @@ const AdminLoginPage = () => {
     if (result.error) {
       setError(result.error);
     } else {
-      router.push("/gestion-de-commande-3xCCM21/dashboard");
+      navigate.push("/gestion-de-commande-3xCCM21/dashboard");
     }
   };
 

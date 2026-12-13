@@ -119,7 +119,7 @@ export function useAdmin(): UseAdminReturn {
   const signOut = useCallback(async () => {
     await supabase.auth.signOut();
     setIsAdmin(false);
-    router.push("/gestion-de-commande-3xCCM21");
+    navigate.push("/gestion-de-commande-3xCCM21");
   }, [navigate]);
 
   return {

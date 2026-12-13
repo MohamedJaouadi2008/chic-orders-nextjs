@@ -18,7 +18,7 @@ export function Header() {
             className="flex items-center hover:opacity-80 transition-opacity"
           >
             <img 
-              src={logo.src} 
+              src={logo}
               alt="سيدتي" 
               className="h-10 md:h-12 w-auto"
             />

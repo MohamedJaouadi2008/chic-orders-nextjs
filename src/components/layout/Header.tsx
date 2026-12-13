@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo.png";
@@ -17,9 +18,11 @@ export function Header() {
             href="/" 
             className="flex items-center hover:opacity-80 transition-opacity"
           >
-            <img 
+            <Image
               src={logo}
               alt="سيدتي" 
+              width={674}
+              height={370}
               className="h-10 md:h-12 w-auto"
             />
           </Link>

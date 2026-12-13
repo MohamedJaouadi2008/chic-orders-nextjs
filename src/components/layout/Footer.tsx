@@ -15,7 +15,7 @@ export function Footer() {
               href="/" 
               className="text-xl font-extralight tracking-[0.3em] uppercase text-primary"
             >
-              Miss
+              MyLady
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed font-light">
               Lingerie de qualité pour la femme moderne.
@@ -86,8 +86,21 @@ export function Footer() {
         {/* Copyright & Credit */}
         <div className="mt-12 pt-8 border-t border-border/30 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Miss. Tous droits réservés.
+            © {new Date().getFullYear()} MyLady. Tous droits réservés.
           </p>
+          {settings?.show_footer_credit && (
+            <p className="text-xs text-muted-foreground">
+              Conçu et développé avec passion par{" "}
+              <a
+                href="https://www.linkedin.com/in/mohamed-jaouaditn"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary transition-colors"
+              >
+                Mohamed Jaouadi
+              </a>
+            </p>
+          )}
         </div>
       </div>
     </footer>

@@ -79,8 +79,31 @@ export function useCartOrder() {
     const shortIds: string[] = [];
 
     try {
+      const revalidatedItems = await Promise.all(
+        items.map(async (item) => {
+          const { data: priceData, error: priceError } = await supabase
+            .rpc("calculate_product_final_price", { p_product_id: item.product.id });
+
+          if (priceError) throw priceError;
+
+          const pricing = priceData?.[0];
+          if (!pricing) throw new Error("Produit introuvable");
+
+          return {
+            ...item,
+            product: {
+              ...item.product,
+              original_price: Number(pricing.original_price),
+              discount_percent: pricing.discount_percent,
+              final_price: Number(pricing.final_price),
+              sale_name: pricing.sale_name,
+            },
+          };
+        })
+      );
+
       // Create an order for each cart item using SECURITY DEFINER function
-      for (const item of items) {
+      for (const item of revalidatedItems) {
         for (let i = 0; i < item.quantity; i++) {
           const { data, error } = await supabase.rpc("create_order", {
             p_product_id: item.product.id,
@@ -119,14 +142,14 @@ export function useCartOrder() {
 
       // Send confirmation email if email provided
       if (customer.client_email?.trim()) {
-        const emailItems = items.map(item => ({
+        const emailItems = revalidatedItems.map(item => ({
           product_name: item.product.name,
           size: item.size,
           quantity: item.quantity,
           price: item.product.final_price,
         }));
 
-        const total = items.reduce(
+        const total = revalidatedItems.reduce(
           (sum, item) => sum + item.product.final_price * item.quantity,
           0
         );
@@ -153,7 +176,7 @@ export function useCartOrder() {
       const whatsappPhone = settings?.whatsapp_number || "+21628534675";
 
       // Generate WhatsApp URL with all products
-      const whatsappUrl = generateWhatsAppUrl(items, customer, shortIds, whatsappPhone);
+      const whatsappUrl = generateWhatsAppUrl(revalidatedItems, customer, shortIds, whatsappPhone);
 
       toast({
         title: "Commande envoyée !",

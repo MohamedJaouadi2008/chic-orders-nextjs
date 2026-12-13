@@ -1,24 +1,29 @@
 "use client";
-import {  Nav as RouterNavLink, NavLinkProps  } from "next/navigation";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ComponentProps } from "react";
 import { forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
-interface NavLinkCompatProps extends Omit<NavLinkProps, "className"> {
+interface NavLinkCompatProps extends Omit<ComponentProps<typeof Link>, "className" | "href"> {
   className?: string;
   activeClassName?: string;
   pendingClassName?: string;
+  href?: string;
+  to?: string;
 }
 
 const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
-  ({ className, activeClassName, pendingClassName, to, ...props }, ref) => {
+  ({ className, activeClassName, pendingClassName, href, to, ...props }, ref) => {
+    const pathname = usePathname();
+    const destination = href || to || "/";
+    const isActive = pathname === destination;
+
     return (
-      <RouterNavLink
+      <Link
         ref={ref}
-        to={to}
-        className={({ isActive, isPending }) =>
-          cn(className, isActive && activeClassName, isPending && pendingClassName)
-        }
+        href={destination}
+        className={cn(className, isActive && activeClassName)}
         {...props}
       />
     );

@@ -2,6 +2,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Order, OrderStatus } from "@/types/database";
+import type { Database } from "@/integrations/supabase/types";
 
 export function useAdminOrders() {
   return useQuery({
@@ -37,7 +38,7 @@ export function useUpdateOrderStatus() {
       reason?: string;
     }) => {
       // Build update object
-      const updateData: Record<string, unknown> = { status };
+      const updateData: Database["public"]["Tables"]["orders"]["Update"] = { status };
       
       // Add reason if provided
       if (reason) {
@@ -57,7 +58,8 @@ export function useUpdateOrderStatus() {
           reason,
           timestamp: new Date().toISOString(),
         });
-        updateData.status_change_history = history;
+        updateData.status_change_history =
+          history as Database["public"]["Tables"]["orders"]["Update"]["status_change_history"];
       }
 
       const { data, error } = await supabase

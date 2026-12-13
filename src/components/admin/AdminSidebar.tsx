@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useAdmin } from "@/hooks/useAdmin";
 import { Button } from "@/components/ui/button";
 import { LayoutDashboard, ShoppingCart, Package, Tags, Star, Percent, Settings, LogOut, Menu, X } from "lucide-react";
@@ -63,7 +64,7 @@ export function AdminSidebar({
           {/* Logo */}
           <div className="p-6 border-b border-sidebar-border">
             <Link href="/" className="flex items-center">
-              <img src={logo} alt="سيدتي" className="h-12 w-auto" />
+              <Image src={logo} alt="سيدتي" width={674} height={370} className="h-12 w-auto" />
             </Link>
           </div>
 
